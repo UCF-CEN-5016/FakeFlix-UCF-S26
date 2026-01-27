@@ -15,7 +15,19 @@ import { selectAuthLoadingState } from "../../redux/auth/auth.selectors";
 const SignIn = () => {
 	const dispatch = useDispatch(); //This is a hook that's sent to start the user authentication process.
 	const isLoading = useSelector(selectAuthLoadingState); //Reads and figures out if the authentication process is loading and stored as a boolean.
-	const { register, handleSubmit, errors } = useForm({ //
+
+	/* 
+	useForm is a hook that makes it easier to manage the functions of the sign-in form.
+
+
+	   This useForm provides three functions:
+	   - register: tells the sign-in form what fields exist and track its value. 
+	   - handleSubmit: deals with the submission of the sign-in form.
+	   - errors: validates the input for the form fields and ensures the data isn't invalid.
+
+		The mode "onTouched" will run the validation when the input field is touched. 
+	*/
+	const { register, handleSubmit, errors } = useForm({ 
 		mode: "onTouched"
 	})
 
