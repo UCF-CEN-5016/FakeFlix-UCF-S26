@@ -13,7 +13,7 @@ import { selectAuthLoadingState } from "../../redux/auth/auth.selectors";
 
 //This SignIn component is a function that handles the sign-in process for users.
 const SignIn = () => {
-	const dispatch = useDispatch(); //This is a hook that's sent to start the user authentication process.
+	const dispatch = useDispatch(); //This is a hook that's sent to emailSignInStart to start the user authentication process.
 	const isLoading = useSelector(selectAuthLoadingState); //Reads and figures out if the authentication process is loading and stored as a boolean.
 
 	/* 
@@ -21,20 +21,23 @@ const SignIn = () => {
 
 
 	   This useForm provides three functions:
-	   - register: tells the sign-in form what fields exist and track its value. 
+	   - register: tracks the value and validity of the values in the form fields
 	   - handleSubmit: deals with the submission of the sign-in form.
-	   - errors: validates the input for the form fields and ensures the data isn't invalid.
+	   - errors: contains the validation errors for the form fields.
 
-		The mode "onTouched" will run the validation when the input field is touched. 
+		The mode "onTouched" will run the validation when the input field is touched by the user. 
 	*/
 	const { register, handleSubmit, errors } = useForm({ 
 		mode: "onTouched"
 	})
 
+
+	//Once the handleSubmit function is invoked, this onSubmit function will collect the email and password and dispatch the emailSignInStart action to start the sign-in process.
 	const onSubmit = data => {
 		const { email, password } = data;
 		dispatch(emailSignInStart({ email, password }));
 	}
+
 
 	return (
 		<motion.form
