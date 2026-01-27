@@ -1,3 +1,5 @@
+//This file contains the sign-in component for the application and handles user authentication.
+
 import './signIn.scss';
 import InputField from "../InputField/InputField";
 import Loader from "../Loader/Loader";
@@ -9,10 +11,11 @@ import { emailSignInStart, googleSignInStart, anonymousSignInStart } from "../..
 import { useDispatch, useSelector } from "react-redux";
 import { selectAuthLoadingState } from "../../redux/auth/auth.selectors";
 
+//This SignIn component is a function that handles the sign-in process for users.
 const SignIn = () => {
-	const dispatch = useDispatch();
-	const isLoading = useSelector(selectAuthLoadingState);
-	const { register, handleSubmit, errors } = useForm({
+	const dispatch = useDispatch(); //This is a hook that's sent to start the user authentication process.
+	const isLoading = useSelector(selectAuthLoadingState); //Reads and figures out if the authentication process is loading and stored as a boolean.
+	const { register, handleSubmit, errors } = useForm({ //
 		mode: "onTouched"
 	})
 
