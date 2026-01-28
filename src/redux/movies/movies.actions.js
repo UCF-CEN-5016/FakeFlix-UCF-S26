@@ -49,16 +49,21 @@ export const fetchActionMoviesAsync = (fetchUrl, isPage) => {
 		axios
 			.get(fetchUrl)
 			.then(res => {
+				// Normalize movies by adding a consistent `isFavourite` field for client state.
 				const actionMovies = res.data.results.map(el => ({
 					...el,
 					isFavourite: false,
 				}));
+				
+				// `isPage` determines whether movies are replaced or appended.
 				if (isPage) {
 					dispatch(fetchActionMoviesSuccess(actionMovies, isPage));
 				} else dispatch(fetchActionMoviesSuccess(actionMovies));
 			})
 			.catch(error => {
 				const errorMessage = error.message;
+
+				// Store a serializable error message for the UI.
 				dispatch(fetchActionMoviesFailure(errorMessage));
 			});
 	};
@@ -95,16 +100,21 @@ export const fetchAdventureMoviesAsync = (fetchUrl, isPage) => {
 		axios
 			.get(fetchUrl)
 			.then(res => {
+				// Normalize movies by adding a consistent `isFavourite` field for client state.
 				const adventureMovies = res.data.results.map(el => ({
 					...el,
 					isFavourite: false,
 				}));
+				
+				// `isPage` determines whether movies are replaced or appended.
                 if (isPage) {
                     dispatch(fetchAdventureMoviesSuccess(adventureMovies, isPage));
                 } else dispatch(fetchAdventureMoviesSuccess(adventureMovies));
 			})
 			.catch(error => {
 				const errorMessage = error.message;
+
+				// Store a serializable error message for the UI.
 				dispatch(fetchAdventureMoviesFailure(errorMessage));
 			});
 	};
@@ -141,16 +151,21 @@ export const fetchAnimationMoviesAsync = (fetchUrl, isPage) => {
 		axios
 			.get(fetchUrl)
 			.then(res => {
+				// Normalize movies by adding a consistent `isFavourite` field for client state.
 				const animationMovies = res.data.results.map(el => ({
 					...el,
 					isFavourite: false,
 				}));
+				
+				// `isPage` determines whether movies are replaced or appended.
                 if (isPage) {
                     dispatch(fetchAnimationMoviesSuccess(animationMovies, isPage));
                 } else dispatch(fetchAnimationMoviesSuccess(animationMovies));
 			})
 			.catch(error => {
 				const errorMessage = error.message;
+
+				// Store a serializable error message for the UI.
 				dispatch(fetchAnimationMoviesFailure(errorMessage));
 			});
 	};
@@ -187,16 +202,21 @@ export const fetchComedyMoviesAsync = (fetchUrl, isPage) => {
 		axios
 			.get(fetchUrl)
 			.then(res => {
+				// Normalize movies by adding a consistent `isFavourite` field for client state.
 				const comedyMovies = res.data.results.map(el => ({
 					...el,
 					isFavourite: false,
 				}));
+				
+				// `isPage` determines whether movies are replaced or appended.
                 if (isPage) {
                     dispatch(fetchComedyMoviesSuccess(comedyMovies, isPage));
                 } else dispatch(fetchComedyMoviesSuccess(comedyMovies));
 			})
 			.catch(error => {
 				const errorMessage = error.message;
+
+				// Store a serializable error message for the UI.
 				dispatch(fetchComedyMoviesFailure(errorMessage));
 			});
 	};
@@ -233,16 +253,21 @@ export const fetchHorrorMoviesAsync = (fetchUrl, isPage) => {
 		axios
 			.get(fetchUrl)
 			.then(res => {
+				// Normalize movies by adding a consistent `isFavourite` field for client state.
 				const horrorMovies = res.data.results.map(el => ({
 					...el,
 					isFavourite: false,
 				}));
+				
+				// `isPage` determines whether movies are replaced or appended.
                 if (isPage) {
                     dispatch(fetchHorrorMoviesSuccess(horrorMovies, isPage));
                 } else dispatch(fetchHorrorMoviesSuccess(horrorMovies));
 			})
 			.catch(error => {
 				const errorMessage = error.message;
+
+				// Store a serializable error message for the UI.
 				dispatch(fetchHorrorMoviesFailure(errorMessage));
 			});
 	};
@@ -279,16 +304,21 @@ export const fetchNetflixMoviesAsync = (fetchUrl, isPage) => {
 		axios
 			.get(fetchUrl)
 			.then(res => {
+				// Normalize movies by adding a consistent `isFavourite` field for client state.
 				const netflixMovies = res.data.results.map(el => ({
 					...el,
 					isFavourite: false,
 				}));
+				
+				// `isPage` determines whether movies are replaced or appended.
                 if (isPage) {
                     dispatch(fetchNetflixMoviesSuccess(netflixMovies, isPage));
                 } else dispatch(fetchNetflixMoviesSuccess(netflixMovies));
 			})
 			.catch(error => {
 				const errorMessage = error.message;
+
+				// Store a serializable error message for the UI.
 				dispatch(fetchNetflixMoviesFailure(errorMessage));
 			});
 	};
@@ -325,16 +355,21 @@ export const fetchRomanceMoviesAsync = (fetchUrl, isPage) => {
 		axios
 			.get(fetchUrl)
 			.then(res => {
+				// Normalize movies by adding a consistent `isFavourite` field for client state.
 				const romanceMovies = res.data.results.map(el => ({
 					...el,
 					isFavourite: false,
 				}));
+				
+				// `isPage` determines whether movies are replaced or appended.
                 if (isPage) {
                     dispatch(fetchRomanceMoviesSuccess(romanceMovies, isPage));
                 } else dispatch(fetchRomanceMoviesSuccess(romanceMovies));
 			})
 			.catch(error => {
 				const errorMessage = error.message;
+
+				// Store a serializable error message for the UI.
 				dispatch(fetchRomanceMoviesFailure(errorMessage));
 			});
 	};
@@ -371,16 +406,21 @@ export const fetchTopRatedMoviesAsync = (fetchUrl, isPage) => {
 		axios
 			.get(fetchUrl)
 			.then(res => {
+				// Normalize movies by adding a consistent `isFavourite` field for client state.
 				const topRatedMovies = res.data.results.map(el => ({
 					...el,
 					isFavourite: false,
 				}));
+				
+				// `isPage` determines whether movies are replaced or appended.
                 if (isPage) {
                     dispatch(fetchTopRatedMoviesSuccess(topRatedMovies, isPage));
                 } else dispatch(fetchTopRatedMoviesSuccess(topRatedMovies));
 			})
 			.catch(error => {
 				const errorMessage = error.message;
+
+				// Store a serializable error message for the UI.
 				dispatch(fetchTopRatedMoviesFailure(errorMessage));
 			});
 	};
@@ -417,16 +457,21 @@ export const fetchTrendingMoviesAsync = (fetchUrl, isPage) => {
 		axios
 			.get(fetchUrl)
 			.then(res => {
+				// Normalize movies by adding a consistent `isFavourite` field for client state.
 				const trendingMovies = res.data.results.map(el => ({
 					...el,
 					isFavourite: false,
 				}));
+				
+				// `isPage` determines whether movies are replaced or appended.
                 if (isPage) {
                     dispatch(fetchTrendingMoviesSuccess(trendingMovies, isPage));
                 } else dispatch(fetchTrendingMoviesSuccess(trendingMovies));
 			})
 			.catch(error => {
 				const errorMessage = error.message;
+
+				// Store a serializable error message for the UI.
 				dispatch(fetchTrendingMoviesFailure(errorMessage));
 			});
 	};
@@ -463,16 +508,21 @@ export const fetchUpcomingMoviesAsync = (fetchUrl, isPage) => {
 		axios
 			.get(fetchUrl)
 			.then(res => {
+				// Normalize movies by adding a consistent `isFavourite` field for client state.
 				const upcomingMovies = res.data.results.map(el => ({
 					...el,
 					isFavourite: false,
 				}));
+				
+				// `isPage` determines whether movies are replaced or appended.
                 if (isPage) {
                     dispatch(fetchUpcomingMoviesSuccess(upcomingMovies, isPage));
                 } else dispatch(fetchUpcomingMoviesSuccess(upcomingMovies));
 			})
 			.catch(error => {
 				const errorMessage = error.message;
+
+				// Store a serializable error message for the UI.
 				dispatch(fetchUpcomingTrendingMoviesFailure(errorMessage));
 			});
 	};
@@ -509,16 +559,21 @@ export const fetchLatestMoviesAsync = (fetchUrl, isPage) => {
 		axios
 			.get(fetchUrl)
 			.then(res => {
+				// Normalize movies by adding a consistent `isFavourite` field for client state.
 				const latestMovies = res.data.results.map(el => ({
 					...el,
 					isFavourite: false,
 				}));
+				
+				// `isPage` determines whether movies are replaced or appended.
                 if (isPage) {
                     dispatch(fetchLatestMoviesSuccess(latestMovies, isPage));
                 } else dispatch(fetchLatestMoviesSuccess(latestMovies));
 			})
 			.catch(error => {
 				const errorMessage = error.message;
+
+				// Store a serializable error message for the UI.
 				dispatch(fetchLatestTrendingMoviesFailure(errorMessage));
 			});
 	};
