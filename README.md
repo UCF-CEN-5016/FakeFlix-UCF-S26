@@ -24,6 +24,17 @@ https://user-images.githubusercontent.com/25078541/123811962-01474580-d8f4-11eb-
 
 <br/>
 
+## 🎓 Course Context (UCF CEN 5016)
+
+This repository is a class-specific fork of the FakeFlix project used for
+CEN 5016 (Software Engineering) at the University of Central Florida.
+
+The purpose of this project is to practice:
+
+- GitHub workflows (forks, issues, pull requests)
+- Local development setup
+- API integration and configuration
+
 ## 🎯 About
 
 The Web App redirects you to an authentication page, in which you can choose to sign up or to sign in: you can sign in with your custom account or with your Google account. Once you are logged in and after the splash animation, you will land on the homepage, in which you can find a mix of movies and series divided into rows.<br/>
@@ -103,6 +114,14 @@ https://user-images.githubusercontent.com/25078541/123811962-01474580-d8f4-11eb-
 
 <br/>
 
+## ⚡ Quick Start (Recommended)
+
+````bash
+git clone https://github.com/<YOUR_GITHUB_USERNAME>/FakeFlix-UCF-S26
+cd FakeFlix-UCF-S26
+npm install
+
+
 ## 👨🏻‍💻 Run Locally
 
 The following commands should be executed in the terminal. These were tested with the `bash` shell, although the `zsh` shell should also function properly.
@@ -111,6 +130,12 @@ The following commands should be executed in the terminal. These were tested wit
 
 ```bash
   git clone https://github.com/UCF-CEN-5016/Fakeflix-UCF-F25
+````
+
+for your own fork,
+
+```bash
+  git clone https://github.com/<YOUR_GITHUB_USERNAME>/FakeFlix-UCF-S26
 ```
 
 2. Navigate into the project directory
@@ -125,18 +150,23 @@ The following commands should be executed in the terminal. These were tested wit
   npm install
 ```
 
-4. Create a `.env` file
+## 🔐 Environment Variables
+
+FakeFlix requires a TMDB API key to fetch movie data. 4. Create a `.env` file
 
 ```bash
   touch .env
 ```
+
+- `.env` files are hidden by default on macOS
+- Restart `npm start` after editing `.env`
+- API keys should never be committed to GitHub
 
 5. Next, we need to get an API key so that FakeFlix can download movie data to dsiplay in the app. We will be using a website called TMDB to accomplish this. Navigate to [The Movie Database (TMDB)](https://www.themoviedb.org/?language=en-US) and sign up for a free account. You can do this by clicking on the menu option highlighted in red in the screenshots below. When asked for the registration reason, you can state that you are learning React programming for a university class.
 
 ![TMDB API Sign up](./images/tmdb-1.png)
 
 ![TMDB API Settings and Key](./images/tmdb-2.png)
-
 
 6. After registering for the API, Navigate to the API settings page that contains your API key, as illustrated below. Copy the "API Key", you will not use the "API Read Access Token".
 
@@ -190,7 +220,7 @@ On the first configuration screen, leave all of the settings as default and clic
 
 ![Firebase Create Project Page](./images/firebase-firestore-3.png)
 
-On the second configuration screen, be sure to change the database mode from "production mode" to "test mode" as shown below. Then click on the "Create" button. It will take a few minutes for Firebase to provision the database. 
+On the second configuration screen, be sure to change the database mode from "production mode" to "test mode" as shown below. Then click on the "Create" button. It will take a few minutes for Firebase to provision the database.
 
 ![Firebase Create Project Page](./images/firebase-firestore-4.png)
 
@@ -232,7 +262,6 @@ REACT_APP_FIREBASE_MEASUREMEMT_ID=REACT_APP_FIREBASE_MEASUREMEMT_ID
 
 <br/>
 
-
 ## :white_check_mark: Requirements
 
 Before starting :checkered_flag:, you need to have [Git](https://git-scm.com) and [Node](https://nodejs.org/en/) installed.
@@ -258,4 +287,3 @@ To run the jest test suite, run:
 [MIT](https://github.com/Th3Wall/Fakeflix/blob/main/LICENSE)
 
 <br/>
-
