@@ -42,6 +42,7 @@ export const fetchActionMoviesFailure = error => ({
 	payload: error,
 });
 
+// Fetches Action movies and dispatches request/success/failure actions.
 export const fetchActionMoviesAsync = (fetchUrl, isPage) => {
 	return dispatch => {
 		dispatch(fetchActionMoviesRequest());
@@ -87,6 +88,7 @@ export const fetchAdventureMoviesFailure = error => ({
 	payload: error,
 });
 
+// Fetches Adventure movies and dispatches request/success/failure actions.
 export const fetchAdventureMoviesAsync = (fetchUrl, isPage) => {
 	return dispatch => {
 		dispatch(fetchAdventureMoviesRequest());
@@ -132,6 +134,7 @@ export const fetchAnimationMoviesFailure = error => ({
 	payload: error,
 });
 
+// Fetches SplashAnimation movies and dispatches request/success/failure actions.
 export const fetchAnimationMoviesAsync = (fetchUrl, isPage) => {
 	return dispatch => {
 		dispatch(fetchAnimationMoviesRequest());
@@ -177,6 +180,7 @@ export const fetchComedyMoviesFailure = error => ({
 	payload: error,
 });
 
+// Fetches Comedy movies and dispatches request/success/failure actions.
 export const fetchComedyMoviesAsync = (fetchUrl, isPage) => {
 	return dispatch => {
 		dispatch(fetchComedyMoviesRequest());
@@ -222,6 +226,7 @@ export const fetchHorrorMoviesFailure = error => ({
 	payload: error,
 });
 
+// Fetches Horror movies and dispatches request/success/failure actions.
 export const fetchHorrorMoviesAsync = (fetchUrl, isPage) => {
 	return dispatch => {
 		dispatch(fetchHorrorMoviesRequest());
@@ -267,6 +272,7 @@ export const fetchNetflixMoviesFailure = error => ({
 	payload: error,
 });
 
+// Fetches Netflix movies and dispatches request/success/failure actions.
 export const fetchNetflixMoviesAsync = (fetchUrl, isPage) => {
 	return dispatch => {
 		dispatch(fetchNetflixMoviesRequest());
@@ -312,6 +318,7 @@ export const fetchRomanceMoviesFailure = error => ({
 	payload: error,
 });
 
+// Fetches Romance movies and dispatches request/success/failure actions.
 export const fetchRomanceMoviesAsync = (fetchUrl, isPage) => {
 	return dispatch => {
 		dispatch(fetchRomanceMoviesRequest());
@@ -357,6 +364,7 @@ export const fetchTopRatedMoviesFailure = error => ({
 	payload: error,
 });
 
+// Fetches Top Rated movies and dispatches request/success/failure actions.
 export const fetchTopRatedMoviesAsync = (fetchUrl, isPage) => {
 	return dispatch => {
 		dispatch(fetchTopRatedMoviesRequest());
@@ -402,6 +410,7 @@ export const fetchTrendingMoviesFailure = error => ({
 	payload: error,
 });
 
+// Fetches Trending movies and dispatches request/success/failure actions.
 export const fetchTrendingMoviesAsync = (fetchUrl, isPage) => {
 	return dispatch => {
 		dispatch(fetchTrendingMoviesRequest());
@@ -447,6 +456,7 @@ export const fetchUpcomingTrendingMoviesFailure = error => ({
 	payload: error,
 });
 
+// Fetches Upcoming movies and dispatches request/success/failure actions.
 export const fetchUpcomingMoviesAsync = (fetchUrl, isPage) => {
 	return dispatch => {
 		dispatch(fetchUpcomingMoviesRequest());
@@ -492,6 +502,7 @@ export const fetchLatestTrendingMoviesFailure = error => ({
 	payload: error,
 });
 
+// Fetches Latest movies and dispatches request/success/failure actions.
 export const fetchLatestMoviesAsync = (fetchUrl, isPage) => {
 	return dispatch => {
 		dispatch(fetchLatestMoviesRequest());
