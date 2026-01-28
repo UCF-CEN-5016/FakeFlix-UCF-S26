@@ -23,10 +23,12 @@ import { moviesActionTypes } from "./movies.types";
  * Action movie action creators and async thunk.
  */
 
+// Dispatched when the fetch request starts.
 export const fetchActionMoviesRequest = () => ({
 	type: moviesActionTypes.FETCH_ACTION_MOVIES_REQUEST,
 });
 
+// Selects replace vs append behavior based on `isPage`.
 export const fetchActionMoviesSuccess = (actionMovies, isPage) => ({
 	type: isPage
 		? moviesActionTypes.FETCH_ACTION_MOVIES_SUCCESS
@@ -34,6 +36,7 @@ export const fetchActionMoviesSuccess = (actionMovies, isPage) => ({
 	payload: actionMovies,
 });
 
+// Stores the fetch error message in Redux state.
 export const fetchActionMoviesFailure = error => ({
 	type: moviesActionTypes.FETCH_ACTION_MOVIES_FAILURE,
 	payload: error,
@@ -65,10 +68,12 @@ export const fetchActionMoviesAsync = (fetchUrl, isPage) => {
  * Adventure movie action creators and async thunk.
  */
 
+// Dispatched when the fetch request starts.
 export const fetchAdventureMoviesRequest = () => ({
 	type: moviesActionTypes.FETCH_ADVENTURE_MOVIES_REQUEST,
 });
 
+// Selects replace vs append behavior based on `isPage`.
 export const fetchAdventureMoviesSuccess = (adventureMovies, isPage) => ({
 	type: isPage
         ? moviesActionTypes.FETCH_ADVENTURE_MOVIES_SUCCESS
@@ -76,6 +81,7 @@ export const fetchAdventureMoviesSuccess = (adventureMovies, isPage) => ({
 	payload: adventureMovies,
 });
 
+// Stores the fetch error message in Redux state.
 export const fetchAdventureMoviesFailure = error => ({
 	type: moviesActionTypes.FETCH_ADVENTURE_MOVIES_FAILURE,
 	payload: error,
@@ -107,10 +113,12 @@ export const fetchAdventureMoviesAsync = (fetchUrl, isPage) => {
  * SplashAnimation movie action creators and async thunk.
  */
 
+// Dispatched when the fetch request starts.
 export const fetchAnimationMoviesRequest = () => ({
 	type: moviesActionTypes.FETCH_ANIMATION_MOVIES_REQUEST,
 });
 
+// Selects replace vs append behavior based on `isPage`.
 export const fetchAnimationMoviesSuccess = (animationMovies, isPage) => ({
     type: isPage
         ? moviesActionTypes.FETCH_ANIMATION_MOVIES_SUCCESS
@@ -118,6 +126,7 @@ export const fetchAnimationMoviesSuccess = (animationMovies, isPage) => ({
 	payload: animationMovies,
 });
 
+// Stores the fetch error message in Redux state.
 export const fetchAnimationMoviesFailure = error => ({
 	type: moviesActionTypes.FETCH_ANIMATION_MOVIES_FAILURE,
 	payload: error,
@@ -149,10 +158,12 @@ export const fetchAnimationMoviesAsync = (fetchUrl, isPage) => {
  * Comedy movie action creators and async thunk.
  */
 
+// Dispatched when the fetch request starts.
 export const fetchComedyMoviesRequest = () => ({
 	type: moviesActionTypes.FETCH_COMEDY_MOVIES_REQUEST,
 });
 
+// Selects replace vs append behavior based on `isPage`.
 export const fetchComedyMoviesSuccess = (comedyMovies, isPage) => ({
     type: isPage
         ? moviesActionTypes.FETCH_COMEDY_MOVIES_SUCCESS
@@ -160,6 +171,7 @@ export const fetchComedyMoviesSuccess = (comedyMovies, isPage) => ({
 	payload: comedyMovies,
 });
 
+// Stores the fetch error message in Redux state.
 export const fetchComedyMoviesFailure = error => ({
 	type: moviesActionTypes.FETCH_COMEDY_MOVIES_FAILURE,
 	payload: error,
@@ -191,10 +203,12 @@ export const fetchComedyMoviesAsync = (fetchUrl, isPage) => {
  * Horror movie action creators and async thunk.
  */
 
+// Dispatched when the fetch request starts.
 export const fetchHorrorMoviesRequest = () => ({
 	type: moviesActionTypes.FETCH_HORROR_MOVIES_REQUEST,
 });
 
+// Selects replace vs append behavior based on `isPage`.
 export const fetchHorrorMoviesSuccess = (horrorMovies, isPage) => ({
     type: isPage
         ? moviesActionTypes.FETCH_HORROR_MOVIES_SUCCESS
@@ -202,6 +216,7 @@ export const fetchHorrorMoviesSuccess = (horrorMovies, isPage) => ({
 	payload: horrorMovies,
 });
 
+// Stores the fetch error message in Redux state.
 export const fetchHorrorMoviesFailure = error => ({
 	type: moviesActionTypes.FETCH_HORROR_MOVIES_FAILURE,
 	payload: error,
@@ -233,10 +248,12 @@ export const fetchHorrorMoviesAsync = (fetchUrl, isPage) => {
  * Netflix movie action creators and async thunk.
  */
 
+// Dispatched when the fetch request starts.
 export const fetchNetflixMoviesRequest = () => ({
 	type: moviesActionTypes.FETCH_NETFLIX_MOVIES_REQUEST,
 });
 
+// Selects replace vs append behavior based on `isPage`.
 export const fetchNetflixMoviesSuccess = (netflixMovies, isPage) => ({
     type: isPage
         ? moviesActionTypes.FETCH_NETFLIX_MOVIES_SUCCESS
@@ -244,6 +261,7 @@ export const fetchNetflixMoviesSuccess = (netflixMovies, isPage) => ({
 	payload: netflixMovies,
 });
 
+// Stores the fetch error message in Redux state.
 export const fetchNetflixMoviesFailure = error => ({
 	type: moviesActionTypes.FETCH_NETFLIX_MOVIES_FAILURE,
 	payload: error,
@@ -275,10 +293,12 @@ export const fetchNetflixMoviesAsync = (fetchUrl, isPage) => {
  * Romance movie action creators and async thunk.
  */
 
+// Dispatched when the fetch request starts.
 export const fetchRomanceMoviesRequest = () => ({
 	type: moviesActionTypes.FETCH_ROMANCE_MOVIES_REQUEST,
 });
 
+// Selects replace vs append behavior based on `isPage`.
 export const fetchRomanceMoviesSuccess = (romanceMovies, isPage) => ({
     type: isPage
         ? moviesActionTypes.FETCH_ROMANCE_MOVIES_SUCCESS
@@ -286,6 +306,7 @@ export const fetchRomanceMoviesSuccess = (romanceMovies, isPage) => ({
 	payload: romanceMovies,
 });
 
+// Stores the fetch error message in Redux state.
 export const fetchRomanceMoviesFailure = error => ({
 	type: moviesActionTypes.FETCH_ROMANCE_MOVIES_FAILURE,
 	payload: error,
@@ -317,10 +338,12 @@ export const fetchRomanceMoviesAsync = (fetchUrl, isPage) => {
  * Top Rated movie action creators and async thunk.
  */
 
+// Dispatched when the fetch request starts.
 export const fetchTopRatedMoviesRequest = () => ({
 	type: moviesActionTypes.FETCH_TOP_RATED_MOVIES_REQUEST,
 });
 
+// Selects replace vs append behavior based on `isPage`.
 export const fetchTopRatedMoviesSuccess = (topRatedMovies, isPage) => ({
     type: isPage
         ? moviesActionTypes.FETCH_TOP_RATED_MOVIES_SUCCESS
@@ -328,6 +351,7 @@ export const fetchTopRatedMoviesSuccess = (topRatedMovies, isPage) => ({
 	payload: topRatedMovies,
 });
 
+// Stores the fetch error message in Redux state.
 export const fetchTopRatedMoviesFailure = error => ({
 	type: moviesActionTypes.FETCH_TOP_RATED_MOVIES_FAILURE,
 	payload: error,
@@ -359,10 +383,12 @@ export const fetchTopRatedMoviesAsync = (fetchUrl, isPage) => {
  * Trending movie action creators and async thunk.
  */
 
+// Dispatched when the fetch request starts.
 export const fetchTrendingMoviesRequest = () => ({
 	type: moviesActionTypes.FETCH_TRENDING_MOVIES_REQUEST,
 });
 
+// Selects replace vs append behavior based on `isPage`.
 export const fetchTrendingMoviesSuccess = (trendingMovies, isPage) => ({
     type: isPage
         ? moviesActionTypes.FETCH_TRENDING_MOVIES_SUCCESS
@@ -370,6 +396,7 @@ export const fetchTrendingMoviesSuccess = (trendingMovies, isPage) => ({
 	payload: trendingMovies,
 });
 
+// Stores the fetch error message in Redux state.
 export const fetchTrendingMoviesFailure = error => ({
 	type: moviesActionTypes.FETCH_TRENDING_MOVIES_FAILURE,
 	payload: error,
@@ -400,10 +427,13 @@ export const fetchTrendingMoviesAsync = (fetchUrl, isPage) => {
 /**
  * Upcoming movie action creators and async thunk.
  */
+
+// Dispatched when the fetch request starts.
 export const fetchUpcomingMoviesRequest = () => ({
 	type: moviesActionTypes.FETCH_UPCOMING_MOVIES_REQUEST,
 });
 
+// Selects replace vs append behavior based on `isPage`.
 export const fetchUpcomingMoviesSuccess = (upcomingMovies, isPage) => ({
     type: isPage
         ? moviesActionTypes.FETCH_UPCOMING_MOVIES_SUCCESS
@@ -411,6 +441,7 @@ export const fetchUpcomingMoviesSuccess = (upcomingMovies, isPage) => ({
 	payload: upcomingMovies,
 });
 
+// Stores the fetch error message in Redux state.
 export const fetchUpcomingTrendingMoviesFailure = error => ({
 	type: moviesActionTypes.FETCH_UPCOMING_MOVIES_FAILURE,
 	payload: error,
@@ -441,10 +472,13 @@ export const fetchUpcomingMoviesAsync = (fetchUrl, isPage) => {
 /**
  * Latest movie action creators and async thunk.
  */
+
+// Dispatched when the fetch request starts.
 export const fetchLatestMoviesRequest = () => ({
 	type: moviesActionTypes.FETCH_LATEST_MOVIES_REQUEST,
 });
 
+// Selects replace vs append behavior based on `isPage`.
 export const fetchLatestMoviesSuccess = (latestMovies, isPage) => ({
     type: isPage
         ? moviesActionTypes.FETCH_LATEST_MOVIES_SUCCESS
@@ -452,6 +486,7 @@ export const fetchLatestMoviesSuccess = (latestMovies, isPage) => ({
 	payload: latestMovies,
 });
 
+// Stores the fetch error message in Redux state.
 export const fetchLatestTrendingMoviesFailure = error => ({
 	type: moviesActionTypes.FETCH_LATEST_MOVIES_FAILURE,
 	payload: error,
