@@ -1,3 +1,20 @@
+/**
+ * This file contains Redux action creators and async thunks
+ * responsible for fetching movie lists by category.
+ *
+ * Each category follows the same pattern:
+ * - Request action: signals loading state
+ * - Success action: stores fetched movies
+ * - Failure action: stores error message
+ * - Async thunk: performs the API request and dispatches actions
+ *
+ * The `isPage` flag determines whether fetched data should replace
+ * the existing list (page navigation) or append to it ("load more").
+ *
+ * Movie results are normalized by adding an `isFavourite` field,
+ * which is used only on the client side for UI state.
+ */
+
 import axios from "../../axiosInstance";
 import { moviesActionTypes } from "./movies.types";
 
