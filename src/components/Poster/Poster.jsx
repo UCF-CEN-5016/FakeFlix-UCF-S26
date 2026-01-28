@@ -1,3 +1,10 @@
+/**
+ * This file provides the Poster coomponent for displaying media content.
+ * Shows the backdrop image, title, and genre tags. (Has a fallback title/name just in case)
+ * Provides handlers for playing content, adding/removing from favorites, and opening a detail modal.
+ * Uses Redux for state management and Framer Motion for animations.
+ */
+
 import "./poster.scss"
 import { motion } from "framer-motion";
 import { posterFadeInVariants } from "../../motionUtils";
@@ -10,24 +17,27 @@ import { addToFavourites, removeFromFavourites } from "../../redux/favourites/fa
 import { Link } from "react-router-dom";
 
 const Poster = result => {
+    // Destructuring of the Poster prop into useful variables.
     const { item, item: { title, original_name, original_title, name, genre_ids, backdrop_path }, isFavourite } = result;
     let fallbackTitle = title || original_title || name || original_name;
-    const genresConverted = useGenreConversion(genre_ids);
+    const genresConverted = useGenreConversion(genre_ids); // Custom hook to convert genre IDs into their respective names.
     const dispatch = useDispatch();
 
-    const handleAdd = event => {
+    // Handler for adding favourites.
+    const handleAdd = event => { 
         event.stopPropagation();
         dispatch(addToFavourites({ ...item, isFavourite }));
     };
+    // Handler for removing favourites.
     const handleRemove = event => {
         event.stopPropagation();
         dispatch(removeFromFavourites({ ...item, isFavourite }));
     };
-
+    // Handler for opening the modal with detailed information.
     const handleModalOpening = () => {
         dispatch(showModalDetail({ ...item, fallbackTitle, genresConverted, isFavourite }));
     }
-
+    // Handler for play action. Stops propagation to avoid triggering modal.
     const handlePlayAction = event => {
         event.stopPropagation();
     };
