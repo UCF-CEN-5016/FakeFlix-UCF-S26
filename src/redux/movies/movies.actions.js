@@ -19,6 +19,10 @@ import axios from "../../axiosInstance";
 import { moviesActionTypes } from "./movies.types";
 
 // Action
+/**
+ * Action movie action creators and async thunk.
+ */
+
 export const fetchActionMoviesRequest = () => ({
 	type: moviesActionTypes.FETCH_ACTION_MOVIES_REQUEST,
 });
@@ -57,6 +61,10 @@ export const fetchActionMoviesAsync = (fetchUrl, isPage) => {
 };
 
 // Adventure
+/**
+ * Adventure movie action creators and async thunk.
+ */
+
 export const fetchAdventureMoviesRequest = () => ({
 	type: moviesActionTypes.FETCH_ADVENTURE_MOVIES_REQUEST,
 });
@@ -95,6 +103,10 @@ export const fetchAdventureMoviesAsync = (fetchUrl, isPage) => {
 };
 
 // SplashAnimation
+/**
+ * SplashAnimation movie action creators and async thunk.
+ */
+
 export const fetchAnimationMoviesRequest = () => ({
 	type: moviesActionTypes.FETCH_ANIMATION_MOVIES_REQUEST,
 });
@@ -133,6 +145,10 @@ export const fetchAnimationMoviesAsync = (fetchUrl, isPage) => {
 };
 
 // Comedy
+/**
+ * Comedy movie action creators and async thunk.
+ */
+
 export const fetchComedyMoviesRequest = () => ({
 	type: moviesActionTypes.FETCH_COMEDY_MOVIES_REQUEST,
 });
@@ -171,6 +187,10 @@ export const fetchComedyMoviesAsync = (fetchUrl, isPage) => {
 };
 
 // Horror
+/**
+ * Horror movie action creators and async thunk.
+ */
+
 export const fetchHorrorMoviesRequest = () => ({
 	type: moviesActionTypes.FETCH_HORROR_MOVIES_REQUEST,
 });
@@ -209,6 +229,10 @@ export const fetchHorrorMoviesAsync = (fetchUrl, isPage) => {
 };
 
 // Netflix
+/**
+ * Netflix movie action creators and async thunk.
+ */
+
 export const fetchNetflixMoviesRequest = () => ({
 	type: moviesActionTypes.FETCH_NETFLIX_MOVIES_REQUEST,
 });
@@ -247,6 +271,10 @@ export const fetchNetflixMoviesAsync = (fetchUrl, isPage) => {
 };
 
 // Romance
+/**
+ * Romance movie action creators and async thunk.
+ */
+
 export const fetchRomanceMoviesRequest = () => ({
 	type: moviesActionTypes.FETCH_ROMANCE_MOVIES_REQUEST,
 });
@@ -285,6 +313,10 @@ export const fetchRomanceMoviesAsync = (fetchUrl, isPage) => {
 };
 
 // Top Rated
+/**
+ * Top Rated movie action creators and async thunk.
+ */
+
 export const fetchTopRatedMoviesRequest = () => ({
 	type: moviesActionTypes.FETCH_TOP_RATED_MOVIES_REQUEST,
 });
@@ -323,6 +355,10 @@ export const fetchTopRatedMoviesAsync = (fetchUrl, isPage) => {
 };
 
 // Trending
+/**
+ * Trending movie action creators and async thunk.
+ */
+
 export const fetchTrendingMoviesRequest = () => ({
 	type: moviesActionTypes.FETCH_TRENDING_MOVIES_REQUEST,
 });
@@ -361,6 +397,9 @@ export const fetchTrendingMoviesAsync = (fetchUrl, isPage) => {
 };
 
 // Upcoming
+/**
+ * Upcoming movie action creators and async thunk.
+ */
 export const fetchUpcomingMoviesRequest = () => ({
 	type: moviesActionTypes.FETCH_UPCOMING_MOVIES_REQUEST,
 });
@@ -399,6 +438,9 @@ export const fetchUpcomingMoviesAsync = (fetchUrl, isPage) => {
 };
 
 // Latest
+/**
+ * Latest movie action creators and async thunk.
+ */
 export const fetchLatestMoviesRequest = () => ({
 	type: moviesActionTypes.FETCH_LATEST_MOVIES_REQUEST,
 });
