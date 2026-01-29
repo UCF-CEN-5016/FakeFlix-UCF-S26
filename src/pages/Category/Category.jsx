@@ -29,7 +29,7 @@ import useLazyLoad from "../../hooks/useLazyLoad";
  * This functional React component renders a category view based on URL parameters.
  * It retrieves category-specific data, manages pagination state, and triggers
  * additional data loading when the user scrolls near the bottom of the page.
- * React Router match object containing route information
+ * React Router match object which contain the route information
  */
 
 const Category = ({ match }) => {
