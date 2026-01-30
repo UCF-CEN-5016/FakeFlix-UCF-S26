@@ -1,5 +1,7 @@
 import { authActionTypes } from "./auth.types"
 
+// The default starting value that defines the status of the auth state before any actions (like sign-in) happen.
+
 const initialState = {
     currentUser: null,
     error: null,
@@ -10,7 +12,9 @@ const initialState = {
 // Stores the current user, tracks loading during auth requests, and saves errors.
 
 const authReducer = (state = initialState, action) => {
+    // Look at the action type and decide how auth state should change.
     switch (action.type) {
+        // Any sign-in/sign-up attempt begins: turn on loading so UI can show a spinner/disable buttons.
         case authActionTypes.EMAIL_SIGN_IN_START:
         case authActionTypes.GOOGLE_SIGN_IN_START:
         case authActionTypes.ANONYMOUS_SIGN_IN_START:
@@ -19,6 +23,7 @@ const authReducer = (state = initialState, action) => {
                 ...state,
                 loading: true
             }
+        // Sign-in worked: store the user object in state and clear loading/error.
         case authActionTypes.SIGN_IN_SUCCESS:
             return {
                 ...state,
@@ -26,6 +31,7 @@ const authReducer = (state = initialState, action) => {
                 loading: false,
                 error: null
             }
+        // Sign-out worked: remove the user from state and clear loading/error.
         case authActionTypes.SIGN_OUT_SUCCESS:
             return {
                 ...state,
@@ -33,6 +39,7 @@ const authReducer = (state = initialState, action) => {
                 loading: false,
                 error: null
             }
+        // Something failed: stop loading and save the error so the UI can display it.
         case authActionTypes.SIGN_IN_FAILURE:
         case authActionTypes.SIGN_UP_FAILURE:
         case authActionTypes.SIGN_OUT_FAILURE:
@@ -41,6 +48,7 @@ const authReducer = (state = initialState, action) => {
                 error: action.payload,
                 loading: false
             }
+        // For any unrelated action, keep auth state exactly the same.
         default:
             return state
     }
