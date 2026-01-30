@@ -13,31 +13,67 @@ import { FaMinus, FaPlay, FaPlus } from "react-icons/fa";
 import { addToFavourites, removeFromFavourites } from "../../redux/favourites/favourites.actions";
 import useOutsideClick from "../../hooks/useOutsideClick";
 
+/** 
+* DetailModal renders an animated overlay that displays details about the currently selected movie or show.
+* This component reads modal state and modal content from Redux and determines when the modal should be 
+* visible and what information to display (title, overview, image, metadata). It supports multiple close 
+* behaviors (close button, clicking outside the modal, and navigating to playback). It also provides actions
+* to add or remove the current title from the user's favourites list.
+*/
+
+// Detail modal UI for the selected title stored in Redux
 const DetailModal = () => {
 
+	// Redux dispatch for triggering UI state changes.
 	const dispatch = useDispatch();
+
+	// Whether the modal is currently closed (used to conditionally render/animate the modal).
 	const modalClosed = useSelector(selectModalState);
+
+	// Content object representing the selected title to display inside the modal.
 	const modalContent = useSelector(selectModalContent);
+
+	// Closes the modal by dispatching the Redux action that hides the detail modal.
 	const handleModalClose = () => dispatch(hideModalDetail());
+
+	// Extracts the fields used for rendering and formatting display values.
 	const { overview, fallbackTitle, backdrop_path, release_date, first_air_date, vote_average, original_language, adult, genresConverted, isFavourite } = modalContent;
+	
+	// Converts genre array into a string to be displayed. Includes fallback if genre is missing.
 	const joinedGenres = genresConverted ? genresConverted.join(', ') : "Not available";
+
+	// Converts "adult" flag into a maturity rating label.
 	const maturityRating = adult === undefined ? "Not available" : adult ? "Suitable for adults only" : "Suitable for all ages";
+
+	// Displays movie release date with fallback to TV first air date. Displays only the year.
 	const reducedDate = release_date ? dateToYearOnly(release_date) : first_air_date ? dateToYearOnly(first_air_date) : "Not Available";
+
+	// Reference to the modal container element used for outside-click detection.
 	const modalRef = useRef();
 
+	// Adds the current modal content to favourites 
+	// Stops event propagation so the click does not trigger overlay/outside-click logic
 	const handleAdd = (event) => {
 		event.stopPropagation();
 		dispatch(addToFavourites({ ...modalContent, isFavourite }));
 	}
+
+	// Removes the current modal content item from favourites.
+	// Stops propagation and closes modal after removing if it is still open.
 	const handleRemove = (event) => {
 		event.stopPropagation();
 		dispatch(removeFromFavourites({ ...modalContent, isFavourite }));
 		if (!modalClosed) handleModalClose();
 	}
+
+	// Handles clicking "Play" button by closing the modal, then allowing transition to proceed.
 	const handlePlayAnimation = event => {
 		event.stopPropagation();
 		handleModalClose();
 	};
+
+	// Closes the modal when the user clicks outside of the modal container. 
+	// The hook uses modalRef to determine whether a click occurred outside the dialog.
 	useOutsideClick(modalRef, () => {
 		if (!modalClosed) handleModalClose();
 	});
