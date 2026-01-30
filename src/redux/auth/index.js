@@ -1,3 +1,9 @@
+/*
+ * This file is a redux auth slice for FakeFlix:
+ * - Defines the initial auth state (currentUser, loading, error)
+ * - Exports a reducer that updates that state for sign-in/sign-up/sign-out actions
+ */
+
 import { authActionTypes } from "./auth.types"
 
 // The default starting value that defines the status of the auth state before any actions (like sign-in) happen.
