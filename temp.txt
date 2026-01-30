@@ -1,0 +1,9 @@
+const firebaseConfig = {
+  apiKey: "AIzaSyAjLvhZnLSpUBZl3feDB22zJWdorBuuJK0",
+  authDomain: "fakeflix-3b64f.firebaseapp.com",
+  projectId: "fakeflix-3b64f",
+  storageBucket: "fakeflix-3b64f.firebasestorage.app",
+  messagingSenderId: "812679941781",
+  appId: "1:812679941781:web:5e783069704e4a2d6d559c",
+  measurementId: "G-8ZNZX7416L"
+};
