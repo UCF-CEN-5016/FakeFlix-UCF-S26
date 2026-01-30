@@ -1,11 +1,22 @@
+/*
+ * Declarations for:
+ *      async calls to upstream server to fetch different type of series, and
+ *      request/response format
+ */
 import axios from '../../axiosInstance';
 import { seriesActionTypes } from './series.types';
 
 // Netflix
+/*
+ * javascript type for series request
+ */
 export const fetchNetflixSeriesRequest = () => ({
     type: seriesActionTypes.FETCH_NETFLIX_SERIES_REQUEST
 })
 
+/*
+ * javascript type for series success response
+ */
 export const fetchNetflixSeriesSuccess = (netflixSeries, isPage) => ({
     type: isPage
         ? seriesActionTypes.FETCH_NETFLIX_SERIES_SUCCESS
@@ -13,11 +24,17 @@ export const fetchNetflixSeriesSuccess = (netflixSeries, isPage) => ({
     payload: netflixSeries
 })
 
+/*
+ * javascript type for series failure response
+ */
 export const fetchNetflixSeriesFailure = errorMessage => ({
     type: seriesActionTypes.FETCH_NETFLIX_SERIES_FAILURE,
     payload: errorMessage
 })
 
+/*
+ * Asynchronously get serires from fetchUrl with/without pagination
+ */
 export const fetchNetflixSeriesAsync = (fetchUrl, isPage) => {
     return dispatch => {
         dispatch(fetchNetflixSeriesRequest());
@@ -40,10 +57,16 @@ export const fetchNetflixSeriesAsync = (fetchUrl, isPage) => {
 
 
 // Action & Adventure
+/*
+ * javascript type for action series request
+ */
 export const fetchActionAdventureSeriesRequest = () => ({
     type: seriesActionTypes.FETCH_ACTIONADVENTURE_SERIES_REQUEST
 })
 
+/*
+ * javascript type for action series success response
+ */
 export const fetchActionAdventureSeriesSuccess = (actionAdventureSeries, isPage) => ({
     type: isPage
         ? seriesActionTypes.FETCH_ACTIONADVENTURE_SERIES_SUCCESS
@@ -51,11 +74,17 @@ export const fetchActionAdventureSeriesSuccess = (actionAdventureSeries, isPage)
     payload: actionAdventureSeries
 })
 
+/*
+ * javascript type for action series failure response
+ */
 export const fetchActionAdventureSeriesFailure = errorMessage => ({
     type: seriesActionTypes.FETCH_ACTIONADVENTURE_SERIES_FAILURE,
     payload: errorMessage
 })
 
+/*
+ * Asynchronously get action series from fetchUrl with/without pagination
+ */
 export const fetchActionAdventureSeriesAsync = (fetchUrl, isPage) => {
     return dispatch => {
         dispatch(fetchActionAdventureSeriesRequest());
@@ -78,10 +107,16 @@ export const fetchActionAdventureSeriesAsync = (fetchUrl, isPage) => {
 
 
 // SplashAnimation
+/*
+ * javascript type for animation series request
+ */
 export const fetchAnimationSeriesRequest = () => ({
     type: seriesActionTypes.FETCH_ANIMATION_SERIES_REQUEST
 })
 
+/*
+ * javascript type for animation series success response
+ */
 export const fetchAnimationSeriesSuccess = (animationSeries, isPage) => ({
     type: isPage
         ? seriesActionTypes.FETCH_ANIMATION_SERIES_SUCCESS
@@ -89,11 +124,17 @@ export const fetchAnimationSeriesSuccess = (animationSeries, isPage) => ({
     payload: animationSeries
 })
 
+/*
+ * javascript type for animation series failure response
+ */
 export const fetchAnimationSeriesFailure = errorMessage => ({
     type: seriesActionTypes.FETCH_ANIMATION_SERIES_FAILURE,
     payload: errorMessage
 })
 
+/*
+ * Asynchronously get animation series from fetchUrl with/without pagination
+ */
 export const fetchAnimationSeriesAsync = (fetchUrl, isPage) => {
     return dispatch => {
         dispatch(fetchAnimationSeriesRequest());
@@ -116,10 +157,16 @@ export const fetchAnimationSeriesAsync = (fetchUrl, isPage) => {
 
 
 // Comedy
+/*
+ * javascript type for comedy series request
+ */
 export const fetchComedySeriesRequest = () => ({
     type: seriesActionTypes.FETCH_COMEDY_SERIES_REQUEST
 })
 
+/*
+ * javascript type for comedy series success response
+ */
 export const fetchComedySeriesSuccess = (comedySeries, isPage) => ({
     type: isPage
         ? seriesActionTypes.FETCH_COMEDY_SERIES_SUCCESS
@@ -127,11 +174,17 @@ export const fetchComedySeriesSuccess = (comedySeries, isPage) => ({
     payload: comedySeries
 })
 
+/*
+ * javascript type for comedy failure response
+ */
 export const fetchComedySeriesFailure = errorMessage => ({
     type: seriesActionTypes.FETCH_COMEDY_SERIES_FAILURE,
     payload: errorMessage
 })
 
+/*
+ * Asynchronously get comedy series from fetchUrl with/without pagination
+ */
 export const fetchComedySeriesAsync = (fetchUrl, isPage) => {
     return dispatch => {
         dispatch(fetchComedySeriesRequest());
@@ -154,10 +207,16 @@ export const fetchComedySeriesAsync = (fetchUrl, isPage) => {
 
 
 // Crime
+/*
+ * javascript type for crime series request
+ */
 export const fetchCrimeSeriesRequest = () => ({
     type: seriesActionTypes.FETCH_CRIME_SERIES_REQUEST
 })
 
+/*
+ * javascript type for crime series success response
+ */
 export const fetchCrimeSeriesSuccess = (crimeSeries, isPage) => ({
     type: isPage
         ? seriesActionTypes.FETCH_CRIME_SERIES_SUCCESS
@@ -165,11 +224,17 @@ export const fetchCrimeSeriesSuccess = (crimeSeries, isPage) => ({
     payload: crimeSeries
 })
 
+/*
+ * javascript type for crime failure response
+ */
 export const fetchCrimeSeriesFailure = errorMessage => ({
     type: seriesActionTypes.FETCH_CRIME_SERIES_FAILURE,
     payload: errorMessage
 })
 
+/*
+ * Asynchronously get crime series from fetchUrl with/without pagination
+ */
 export const fetchCrimeSeriesAsync = (fetchUrl, isPage) => {
     return dispatch => {
         dispatch(fetchCrimeSeriesRequest());
@@ -192,10 +257,16 @@ export const fetchCrimeSeriesAsync = (fetchUrl, isPage) => {
 
 
 // Documentary
+/*
+ * javascript type for documentary series request
+ */
 export const fetchDocumentarySeriesRequest = () => ({
     type: seriesActionTypes.FETCH_DOCUMENTARY_SERIES_REQUEST
 })
 
+/*
+ * javascript type for documentary success response
+ */
 export const fetchDocumentarySeriesSuccess = (documentarySeries, isPage) => ({
     type: isPage
         ? seriesActionTypes.FETCH_DOCUMENTARY_SERIES_SUCCESS
@@ -203,11 +274,17 @@ export const fetchDocumentarySeriesSuccess = (documentarySeries, isPage) => ({
     payload: documentarySeries
 })
 
+/*
+ * javascript type for documentary series failure response
+ */
 export const fetchDocumentarySeriesFailure = errorMessage => ({
     type: seriesActionTypes.FETCH_DOCUMENTARY_SERIES_FAILURE,
     payload: errorMessage
 })
 
+/*
+ * Asynchronously get documentary series from fetchUrl with/without pagination
+ */
 export const fetchDocumentarySeriesAsync = (fetchUrl, isPage) => {
     return dispatch => {
         dispatch(fetchDocumentarySeriesRequest());
@@ -230,10 +307,16 @@ export const fetchDocumentarySeriesAsync = (fetchUrl, isPage) => {
 
 
 // Family
+/*
+ * javascript type for family series request
+ */
 export const fetchFamilySeriesRequest = () => ({
     type: seriesActionTypes.FETCH_FAMILY_SERIES_REQUEST
 })
 
+/*
+ * javascript type for family success response
+ */
 export const fetchFamilySeriesSuccess = (familySeries, isPage) => ({
     type: isPage
         ? seriesActionTypes.FETCH_FAMILY_SERIES_SUCCESS
@@ -241,11 +324,17 @@ export const fetchFamilySeriesSuccess = (familySeries, isPage) => ({
     payload: familySeries
 })
 
+/*
+ * javascript type for family series failure response
+ */
 export const fetchFamilySeriesFailure = errorMessage => ({
     type: seriesActionTypes.FETCH_FAMILY_SERIES_FAILURE,
     payload: errorMessage
 })
 
+/*
+ * Asynchronously get family series from fetchUrl with/without pagination
+ */
 export const fetchFamilySeriesAsync = (fetchUrl, isPage) => {
     return dispatch => {
         dispatch(fetchFamilySeriesRequest());
@@ -268,10 +357,16 @@ export const fetchFamilySeriesAsync = (fetchUrl, isPage) => {
 
 
 // Kids
+/*
+ * javascript type for kids series request
+ */
 export const fetchKidsSeriesRequest = () => ({
     type: seriesActionTypes.FETCH_KIDS_SERIES_REQUEST
 })
 
+/*
+ * javascript type for kids series success response
+ */
 export const fetchKidsSeriesSuccess = (kidsSeries, isPage) => ({
     type: isPage
         ? seriesActionTypes.FETCH_KIDS_SERIES_SUCCESS
@@ -279,11 +374,17 @@ export const fetchKidsSeriesSuccess = (kidsSeries, isPage) => ({
     payload: kidsSeries
 })
 
+/*
+ * javascript type for kids series failure response
+ */
 export const fetchKidsSeriesFailure = errorMessage => ({
     type: seriesActionTypes.FETCH_KIDS_SERIES_FAILURE,
     payload: errorMessage
 })
 
+/*
+ * Asynchronously get kids series from fetchUrl with/without pagination
+ */
 export const fetchKidsSeriesAsync = (fetchUrl, isPage) => {
     return dispatch => {
         dispatch(fetchKidsSeriesRequest());
@@ -306,10 +407,16 @@ export const fetchKidsSeriesAsync = (fetchUrl, isPage) => {
 
 
 // Sci Fi & Fantasy
+/*
+ * javascript type for sci/fi series request
+ */
 export const fetchSciFiFantasySeriesRequest = () => ({
     type: seriesActionTypes.FETCH_SCIFIFANTASY_SERIES_REQUEST
 })
 
+/*
+ * javascript type for sci/fi series success response
+ */
 export const fetchSciFiFantasySeriesSuccess = (sciFiFantasySeries, isPage) => ({
     type: isPage
         ? seriesActionTypes.FETCH_SCIFIFANTASY_SERIES_SUCCESS
@@ -317,11 +424,17 @@ export const fetchSciFiFantasySeriesSuccess = (sciFiFantasySeries, isPage) => ({
     payload: sciFiFantasySeries
 })
 
+/*
+ * javascript type for sci/fi series failure response
+ */
 export const fetchSciFiFantasySeriesFailure = errorMessage => ({
     type: seriesActionTypes.FETCH_SCIFIFANTASY_SERIES_FAILURE,
     payload: errorMessage
 })
 
+/*
+ * Asynchronously get sci/fi series from fetchUrl with/without pagination
+ */
 export const fetchSciFiFantasySeriesAsync = (fetchUrl, isPage) => {
     return dispatch => {
         dispatch(fetchSciFiFantasySeriesRequest());
@@ -344,10 +457,16 @@ export const fetchSciFiFantasySeriesAsync = (fetchUrl, isPage) => {
 
 
 // Trending
+/*
+ * javascript type for trending series request
+ */
 export const fetchTrendingSeriesRequest = () => ({
     type: seriesActionTypes.FETCH_TRENDING_SERIES_REQUEST
 })
 
+/*
+ * javascript type for trending series success response
+ */
 export const fetchTrendingSeriesSuccess = (trendingSeries, isPage) => ({
     type: isPage
         ? seriesActionTypes.FETCH_TRENDING_SERIES_SUCCESS
@@ -355,11 +474,17 @@ export const fetchTrendingSeriesSuccess = (trendingSeries, isPage) => ({
     payload: trendingSeries
 })
 
+/*
+ * javascript type for trending series failure response
+ */
 export const fetchTrendingSeriesFailure = errorMessage => ({
     type: seriesActionTypes.FETCH_TRENDING_SERIES_FAILURE,
     payload: errorMessage
 })
 
+/*
+ * Asynchronously get trending series from fetchUrl with/without pagination
+ */
 export const fetchTrendingSeriesAsync = (fetchUrl, isPage) => {
     return dispatch => {
         dispatch(fetchTrendingSeriesRequest());
