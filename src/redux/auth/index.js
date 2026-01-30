@@ -6,6 +6,9 @@ const initialState = {
     loading: false
 }
 
+// Auth reducer: Redux function for the application's auth state, keeping it in sync with dispatched actions.
+// Stores the current user, tracks loading during auth requests, and saves errors.
+
 const authReducer = (state = initialState, action) => {
     switch (action.type) {
         case authActionTypes.EMAIL_SIGN_IN_START:
