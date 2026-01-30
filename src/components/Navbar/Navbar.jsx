@@ -1,3 +1,16 @@
+// @ts-check
+
+/**
+ * Navbar component for FakeFlix.
+ *
+ * Responsibilities:
+ * - Shows logo + primary navigation (desktop) or “Discover” dropdown (mobile).
+ * - Shows Searchbar and a profile dropdown with Sign Out.
+ * - Uses scroll state to toggle fixed navbar styling.
+ * - Uses outside-click detection to close open dropdown menus.
+ * - Reads currentUser from Redux to display the user avatar.
+ */
+
 import "./navbar.scss";
 import { useState, useRef } from "react";
 import useViewport from "../../hooks/useViewport";
@@ -13,13 +26,27 @@ import { useDispatch, useSelector } from "react-redux";
 import { selectCurrentUser } from "../../redux/auth/auth.selectors";
 import { signOutStart } from "../../redux/auth/auth.actions";
 
+/**
+ * Renders the top navigation bar and manages dropdown UI state
+ * (genres/mobile nav + profile menu).
+ */
+
 const Navbar = () => {
-	const { width } = useViewport();
+	/** @type {{ width: number }} */
+	const viewport = useViewport();
+	const { width } = viewport;
 	const isScrolled = useScroll(70);
 	const [genresNav, setGenresNav] = useState(false);
 	const [profileNav, setProfileNav] = useState(false);
-	const genresNavRef = useRef();
-	const profileNavRef = useRef();
+
+	/** @type {any} */
+	const genresNavRef = useRef(null);
+
+	/** @type {any} */
+	const profileNavRef = useRef(null);
+
+
+	/** @type {{ photoURL?: string | null } | null} */
 	const currentUser = useSelector(selectCurrentUser);
 	const dispatch = useDispatch();
 
