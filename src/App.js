@@ -1,3 +1,7 @@
+/*
+This file orchestrates routing and authentication.
+*/
+
 import { useEffect } from "react"
 import { useDispatch, useSelector } from "react-redux";
 import { Route, Switch, Redirect, useLocation } from "react-router-dom";
@@ -20,16 +24,21 @@ import { checkUserSession } from "./redux/auth/auth.actions";
 
 const App = () => {
 
+
+    //Redux subscriptions and Dispatch declarations
     const currentUser = useSelector(selectCurrentUser);
     const searchResults = useSelector(selectSearchResults);
     const dispatch = useDispatch();
     const location = useLocation();
 
+
+    //Checks the user  on initial load
     useEffect(() => {
         dispatch(checkUserSession());
     }, [dispatch])
 
     return (
+        //checks that user is logged in before showing Navbar
         <div className="App">
             {currentUser && (
                 <>
@@ -37,6 +46,7 @@ const App = () => {
                     <DetailModal />
                 </>
             )}
+            {/* Routes to the correct place based on category and search */}
             <AnimatePresence exitBeforeEnter>
                 <Switch location={location} key={location.pathname}>
                     <Route
